@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#ec4899"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+    <rect width="960" height="620" rx="34" fill="#0b1227"/>
+    <rect x="30" y="30" width="900" height="560" rx="28" fill="#111a36" stroke="#ffffff1f"/>
+    <rect x="66" y="76" width="828" height="56" rx="22" fill="#ffffff10"/>
+    <circle cx="104" cy="104" r="10" fill="#fb7185"/>
+    <circle cx="136" cy="104" r="10" fill="#f59e0b"/>
+    <circle cx="168" cy="104" r="10" fill="#34d399"/>
+    <rect x="84" y="178" width="792" height="318" rx="26" fill="url(#g)"/>
+    <rect x="122" y="214" width="260" height="120" rx="20" fill="#ffffff18"/>
+    <rect x="414" y="214" width="170" height="32" rx="12" fill="#ffffff22"/>
+    <rect x="414" y="266" width="290" height="18" rx="9" fill="#ffffff18"/>
+    <rect x="414" y="302" width="250" height="18" rx="9" fill="#ffffff18"/>
+    <rect x="414" y="340" width="176" height="46" rx="18" fill="#0f1b36"/>
+    <rect x="122" y="370" width="220" height="74" rx="18" fill="#0f1b36"/>
+    <text x="84" y="560" font-size="44" font-weight="700" fill="#fff" font-family="Arial, Helvetica, sans-serif">CozaStore</text>
+    <text x="84" y="594" font-size="22" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif">Moda y ropa</text>
+    </svg>

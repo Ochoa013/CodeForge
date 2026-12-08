@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+    <rect width="960" height="560" rx="34" fill="#0b132b"/>
+    <rect x="28" y="28" width="904" height="504" rx="28" fill="#111c3a" stroke="#ffffff18"/>
+    <circle cx="812" cy="126" r="92" fill="#ffffff10"/>
+    <circle cx="100" cy="456" r="72" fill="#ffffff08"/>
+    <rect x="74" y="82" width="390" height="56" rx="22" fill="url(#g)"/>
+    <text x="104" y="118" font-size="32" font-weight="700" fill="#fff" font-family="Arial, Helvetica, sans-serif">Laboratorio técnico</text>
+    <text x="78" y="176" font-size="24" fill="#dbeafe" font-family="Arial, Helvetica, sans-serif">Proceso seguro y profesional</text>
+    <rect x="74" y="224" width="350" height="220" rx="28" fill="#0d1730" stroke="#ffffff10"/>
+    <rect x="510" y="118" width="300" height="182" rx="32" fill="url(#g)"/>
+    <rect x="544" y="146" width="232" height="126" rx="18" fill="#ffffff14"/>
+    <rect x="510" y="336" width="156" height="108" rx="24" fill="#101b36" stroke="#ffffff12"/>
+    <rect x="682" y="336" width="128" height="108" rx="24" fill="#101b36" stroke="#ffffff12"/>
+    <rect x="108" y="264" width="282" height="16" rx="8" fill="#ffffff22"/>
+    <rect x="108" y="306" width="242" height="14" rx="7" fill="#93c5fd33"/>
+    <rect x="108" y="340" width="210" height="14" rx="7" fill="#93c5fd22"/>
+    <rect x="108" y="374" width="182" height="14" rx="7" fill="#93c5fd22"/>
+    <circle cx="588" cy="392" r="25" fill="#2563eb"/>
+    <path d="M575 392l8 8 17-17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="746" cy="390" r="25" fill="#7c3aed"/>
+    <path d="M733 392l8 8 17-17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
