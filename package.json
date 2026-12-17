@@ -1,0 +1,18 @@
+{
+  "name": "codeforge-static-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Development checks for CodeForge's static website.",
+  "scripts": {
+    "test": "node tools/test-studio.cjs",
+    "format": "prettier --write \"*.html\" assets/style.css assets/app.js tools/test-studio.cjs",
+    "build": "python tools/build_site.py && npm run format"
+  },
+  "devDependencies": {
+    "jsdom": "29.1.1",
+    "prettier": "3.10.3"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+  }
+}

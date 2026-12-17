@@ -1,100 +1,438 @@
-
-const BRAND = "CodeForge";
-const PHONE = "593969048598";
-const WA = {
-  general: "https://wa.me/593969048598?text=Hola%2C%20CodeForge.%20Vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20tecnol%C3%B3gicos.%20%C2%BFMe%20pueden%20ayudar%3F",
-  mantenimiento: "https://wa.me/593969048598?text=Hola%2C%20CodeForge.%20Me%20interesa%20mantenimiento%20de%20computadoras.%20Mi%20equipo%20presenta%20el%20siguiente%20problema%3A",
-  licencias: "https://wa.me/593969048598?text=Hola%2C%20CodeForge.%20Me%20interesa%20Office%20y%20licencias%20leg%C3%ADtimas.%20%C2%BFQu%C3%A9%20opciones%20manejan%20y%20cu%C3%A1l%20es%20el%20precio%3F",
-  web: "https://wa.me/593969048598?text=Hola%2C%20CodeForge.%20Me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio.%20Quisiera%20conocer%20el%20costo%20y%20las%20opciones%20disponibles.",
-  starter: "https://wa.me/593969048598?text=Hola%2C%20CodeForge.%20Me%20interesa%20la%20p%C3%A1gina%20web%20Emprende%20Inicial.%20Quiero%20una%20cotizaci%C3%B3n%20para%20un%20negocio%20que%20reci%C3%A9n%20est%C3%A1%20empezando.",
-  movil: "https://wa.me/593969048598?text=Hola%2C%20CodeForge.%20Me%20interesa%20el%20desarrollo%20de%20una%20aplicaci%C3%B3n%20m%C3%B3vil.%20Quisiera%20revisar%20alcance%2C%20tiempo%20y%20costos.",
-  escritorio: "https://wa.me/593969048598?text=Hola%2C%20CodeForge.%20Me%20interesa%20una%20aplicaci%C3%B3n%20de%20escritorio%20o%20sistema%20administrativo.%20%C2%BFPodemos%20conversar%3F",
-  empresarial: "https://wa.me/593969048598?text=Hola%2C%20CodeForge.%20Me%20interesa%20una%20soluci%C3%B3n%20empresarial%20para%20automatizar%20procesos.",
-  office365: "https://wa.me/593969048598?text=Hola%2C%20CodeForge.%20Quisiera%20informaci%C3%B3n%20sobre%20Microsoft%20365%20y%20su%20configuraci%C3%B3n."
-};
-
-const $ = (s,el=document)=>el.querySelector(s);
-const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
-const navToggle = $('.nav-toggle'); const navLinks = $('.navlinks');
-if(navToggle && navLinks){
-  navToggle.addEventListener('click',()=>{
-    const open = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.textContent = open ? 'Cerrar' : 'Menú';
+/* CodeForge. Static links remain usable; JavaScript enhances local controls. */
+(() => {
+  "use strict";
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) =>
+    Array.from(scope.querySelectorAll(selector));
+  const normalize = (text) =>
+    String(text)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("es")
+      .trim();
+  const reducedMotion = () =>
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+  $$("[data-year]").forEach((node) => {
+    node.textContent = String(new Date().getFullYear());
   });
-  navLinks.addEventListener('click',e=>{ if(e.target.closest('a')){ navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); navToggle.textContent='Menú'; } });
-}
-$$('[data-year]').forEach(el=>el.textContent = new Date().getFullYear());
 
-const launch = $('#wa-launch'); const panel = $('#wa-panel');
-if(launch && panel){
-  const close = $('.wa-close', panel);
-  function setOpen(v){ panel.hidden = !v; launch.setAttribute('aria-expanded', String(v)); }
-  launch.addEventListener('click',e=>{ e.preventDefault(); setOpen(panel.hidden); });
-  close?.addEventListener('click',()=>setOpen(false));
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') setOpen(false); });
-  document.addEventListener('pointerdown',e=>{ if(!panel.hidden && !panel.contains(e.target) && !launch.contains(e.target)) setOpen(false); });
-  panel.addEventListener('click',e=>{ if(e.target.closest('a')) setOpen(false); });
-}
-
-$$('[data-wa]').forEach(el=>{
-  const key = el.getAttribute('data-wa');
-  const href = WA[key] || WA.general;
-  el.setAttribute('href', href);
-  el.setAttribute('target','_blank');
-  el.setAttribute('rel','noopener noreferrer');
-});
-$$('[data-portfolio]').forEach(el=>{
-  const template = el.getAttribute('data-template');
-  const category = el.getAttribute('data-category');
-  const msg = `Hola, CodeForge. Vi su portafolio y me interesa ${template} (${category}). Quisiera personalizarlo para mi negocio. ¿Me pueden enviar información sobre el precio, las funcionalidades y el tiempo de entrega?`;
-  el.href = `https://wa.me/$593969048598?text=${encodeURIComponent(msg)}`;
-  el.target='_blank';
-  el.rel='noopener noreferrer';
-});
-
-const serviceSelect = $('#servicio');
-const detail = $('#detalle');
-const mapMsgs = {
-  mantenimiento:'Hola, CodeForge. Necesito ayuda con mi computadora. El problema es:',
-  licencias:'Hola, CodeForge. Quisiera información sobre Office y licencias legítimas. Necesito:',
-  web:'Hola, CodeForge. Me interesa una página web para mi negocio. Mi idea es:',
-  starter:'Hola, CodeForge. Me interesa una página para un negocio que recién está iniciando. Quisiera cotizar:',
-  movil:'Hola, CodeForge. Me interesa una aplicación móvil. El proyecto consiste en:',
-  escritorio:'Hola, CodeForge. Quisiera una aplicación de escritorio. Necesito:',
-  empresarial:'Hola, CodeForge. Quisiera automatizar procesos de mi negocio. Necesito:'
-};
-const form = $('#cotizador-form');
-if(form){
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    const name = $('#nombre')?.value.trim() || 'Cliente';
-    const business = $('#negocio')?.value.trim();
-    const service = serviceSelect?.value || 'general';
-    const budget = $('#presupuesto')?.value || 'No especificado';
-    const details = detail?.value.trim() || '';
-    let base = mapMsgs[service] || 'Hola, CodeForge. Quisiera información sobre sus servicios. Mi requerimiento es:';
-    const lines = [base, '', `Nombre: ${name}`];
-    if(business) lines.push(`Negocio/proyecto: ${business}`);
-    lines.push(`Servicio de interés: ${serviceSelect.options[serviceSelect.selectedIndex].text}`);
-    lines.push(`Presupuesto estimado: ${budget}`);
-    if(details) lines.push(`Detalle: ${details}`);
-    const msg = lines.join('
-');
-    window.open(`https://wa.me/$593969048598?text=${encodeURIComponent(msg)}`, '_blank');
+  // Navigation: the service index remains a normal link beside its disclosure.
+  const menu = $("#menu");
+  const primary = $("#primary");
+  const serviceToggle = $("#services-toggle");
+  const subnav = $("#subnav");
+  const setServices = (open, restore = false) => {
+    if (!serviceToggle || !subnav) return;
+    subnav.hidden = !open;
+    serviceToggle.setAttribute("aria-expanded", String(open));
+    serviceToggle.setAttribute(
+      "aria-label",
+      open ? "Cerrar servicios" : "Desplegar servicios",
+    );
+    if (restore) serviceToggle.focus();
+  };
+  const setMenu = (open, restore = false) => {
+    if (!menu || !primary) return;
+    primary.classList.toggle("open", open);
+    menu.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    if (!open) setServices(false);
+    if (open) $("a", primary)?.focus({ preventScroll: true });
+    if (restore) menu.focus();
+  };
+  menu?.addEventListener("click", () =>
+    setMenu(menu.getAttribute("aria-expanded") !== "true"),
+  );
+  serviceToggle?.addEventListener("click", () =>
+    setServices(serviceToggle.getAttribute("aria-expanded") !== "true"),
+  );
+  primary?.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      setMenu(false);
+      setServices(false);
+    }
   });
-}
-const search = $('#portfolio-search'); const filters = $$('.filter-btn'); const cards = $$('.portfolio-card');
-function applyPortfolio(){
-  const term = (search?.value || '').toLowerCase().trim();
-  const active = $('.filter-btn.active')?.dataset.filter || 'all';
-  cards.forEach(card=>{
-    const text = card.innerText.toLowerCase();
-    const okTerm = !term || text.includes(term);
-    const okFilter = active === 'all' || card.dataset.filter === active;
-    card.style.display = okTerm && okFilter ? '' : 'none';
+  document.addEventListener("pointerdown", (event) => {
+    if (!primary?.contains(event.target) && !menu?.contains(event.target))
+      setMenu(false);
+    if (!serviceToggle?.closest(".services-nav")?.contains(event.target))
+      setServices(false);
   });
-}
-filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyPortfolio();}));
-search?.addEventListener('input', applyPortfolio);
-applyPortfolio();
+  const desktop = window.matchMedia?.("(min-width: 990px)");
+  desktop?.addEventListener("change", (event) => {
+    if (event.matches) setMenu(false);
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!primary?.contains(event.target) && !menu?.contains(event.target))
+      setMenu(false);
+    if (!serviceToggle?.closest(".services-nav")?.contains(event.target))
+      setServices(false);
+  });
+
+  // The quick contact control appears after the introductory content.
+  const whatsapp = $("#whatsapp");
+  const chooser = $("#chooser");
+  const chat = whatsapp?.closest(".chat");
+  const updateChat = () => {
+    if (!whatsapp) return;
+    const visible = window.scrollY > 300 || (chooser && !chooser.hidden);
+    whatsapp.hidden = !visible;
+    chat?.classList.toggle("visible", Boolean(visible));
+  };
+  const setChooser = (open, restore = false) => {
+    if (!whatsapp || !chooser) return;
+    chooser.hidden = !open;
+    whatsapp.setAttribute("aria-expanded", String(open));
+    if (open) $("[data-dismiss]", chooser)?.focus();
+    if (restore) whatsapp.focus({ preventScroll: true });
+    updateChat();
+  };
+  whatsapp?.addEventListener("click", () => setChooser(chooser?.hidden));
+  if (chooser)
+    $("[data-dismiss]", chooser)?.addEventListener("click", () =>
+      setChooser(false, true),
+    );
+  chooser?.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setChooser(false);
+  });
+  document.addEventListener("focusin", (event) => {
+    if (chooser && !chooser.hidden && !chat?.contains(event.target))
+      setChooser(false);
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (
+      chooser &&
+      !chooser.hidden &&
+      !chooser.contains(event.target) &&
+      !whatsapp?.contains(event.target)
+    )
+      setChooser(false);
+  });
+  window.addEventListener("scroll", updateChat, { passive: true });
+  updateChat();
+
+  // Manual carousel. No automatic movement or timers.
+  const hero = $(".hero");
+  const slides = hero ? $$("article.slide", hero) : [];
+  if (slides.length) {
+    let current = Math.max(
+      0,
+      slides.findIndex((slide) => !slide.hidden),
+    );
+    const dots = $$("button[data-slide]", hero);
+    const status = $("#slide-status");
+    const showSlide = (next) => {
+      const previous = slides[current];
+      const linkIndex = Array.from(previous.querySelectorAll("a")).indexOf(
+        document.activeElement,
+      );
+      current = (next + slides.length) % slides.length;
+      slides.forEach((slide, index) => {
+        slide.hidden = index !== current;
+        slide.setAttribute("aria-hidden", String(index !== current));
+      });
+      dots.forEach((dot) =>
+        dot.setAttribute(
+          "aria-pressed",
+          String(Number(dot.dataset.slide) === current),
+        ),
+      );
+      if (linkIndex >= 0)
+        slides[current]
+          .querySelectorAll("a")
+          [linkIndex]?.focus({ preventScroll: true });
+      if (status)
+        status.textContent = `Diapositiva ${current + 1} de ${slides.length}`;
+    };
+    $$("[data-prev], [data-next], button[data-slide]", hero).forEach(
+      (control) => {
+        control.disabled = false;
+        control.hidden = false;
+      },
+    );
+    $("[data-prev]", hero)?.addEventListener("click", () =>
+      showSlide(current - 1),
+    );
+    $("[data-next]", hero)?.addEventListener("click", () =>
+      showSlide(current + 1),
+    );
+    dots.forEach((dot) =>
+      dot.addEventListener("click", () => {
+        const index = Number(dot.dataset.slide);
+        if (Number.isInteger(index) && index >= 0 && index < slides.length)
+          showSlide(index);
+      }),
+    );
+    hero.addEventListener("keydown", (event) => {
+      if (
+        event.target.closest(
+          'input, select, textarea, [contenteditable="true"]',
+        )
+      )
+        return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        showSlide(current + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+    let touch = null;
+    hero.addEventListener(
+      "touchstart",
+      (event) => {
+        touch =
+          event.touches.length === 1
+            ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+            : null;
+      },
+      { passive: true },
+    );
+    hero.addEventListener(
+      "touchend",
+      (event) => {
+        if (!touch || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - touch.x;
+        const dy = event.changedTouches[0].clientY - touch.y;
+        touch = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4)
+          showSlide(current + (dx < 0 ? 1 : -1));
+      },
+      { passive: true },
+    );
+    hero.addEventListener(
+      "touchcancel",
+      () => {
+        touch = null;
+      },
+      { passive: true },
+    );
+    showSlide(current);
+  }
+
+  // Portfolio controls combine type, sector and accent-insensitive search.
+  const cards = $$(".portfolio-card");
+  const search = $("#portfolio-search");
+  const category = $("#category");
+  const filterButtons = $$(".filter-btn");
+  if (cards.length) {
+    let filter =
+      $('.filter-btn[aria-pressed="true"]')?.dataset.filter ||
+      $(".filter-btn.active")?.dataset.filter ||
+      "all";
+    const applyPortfolio = () => {
+      const query = normalize(search?.value || "");
+      const sector = category?.value || "all";
+      let count = 0;
+      cards.forEach((card) => {
+        const matches =
+          (filter === "all" || card.dataset.filter === filter) &&
+          (sector === "all" || card.dataset.category === sector) &&
+          normalize(
+            `${card.dataset.search || ""} ${card.textContent}`,
+          ).includes(query);
+        card.hidden = !matches;
+        if (matches) count++;
+      });
+      filterButtons.forEach((button) => {
+        const active = button.dataset.filter === filter;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      const countNode = $("#portfolio-count");
+      if (countNode)
+        countNode.textContent = `${count} ${count === 1 ? "referencia disponible" : "referencias disponibles"}`;
+      const empty = $("#portfolio-empty");
+      if (empty) empty.hidden = count !== 0;
+    };
+    filterButtons.forEach((button) =>
+      button.addEventListener("click", () => {
+        filter = button.dataset.filter || "all";
+        applyPortfolio();
+      }),
+    );
+    search?.addEventListener("input", applyPortfolio);
+    category?.addEventListener("change", applyPortfolio);
+    $("#reset-filters")?.addEventListener("click", () => {
+      filter = "all";
+      if (search) search.value = "";
+      if (category) category.value = "all";
+      applyPortfolio();
+      search?.focus();
+    });
+    applyPortfolio();
+  }
+
+  // Reference details reuse the already-rendered card, without duplicate IDs.
+  const dialog = $("#project-dialog");
+  let projectOpener = null;
+  const closeProject = () => {
+    if (!dialog?.open) return;
+    if (typeof dialog.close === "function") dialog.close();
+    else {
+      dialog.removeAttribute("open");
+      projectOpener?.focus();
+    }
+  };
+  if (dialog) {
+    const body = $("#project-body", dialog);
+    const copy = (node) => {
+      if (!node) return null;
+      const clone = node.cloneNode(true);
+      [clone, ...$$("*", clone)].forEach((element) => {
+        element.removeAttribute("id");
+        element.removeAttribute("hidden");
+      });
+      return clone;
+    };
+    cards.forEach((card) =>
+      $$("[data-project]", card).forEach((button) =>
+        button.addEventListener("click", () => {
+          if (!body) return;
+          projectOpener = button;
+          const title = $("#project-title", dialog);
+          if (title)
+            title.textContent =
+              $("h2, h3", card)?.textContent.trim() || "Modelo de referencia";
+          body.replaceChildren();
+          const image = $(".project-media img", card);
+          if (image) {
+            const media = document.createElement("div");
+            media.className = "project-media";
+            media.append(copy(image));
+            body.append(media);
+          }
+          [".kind", ".summary", ".features"].forEach((selector) => {
+            const content = copy($(selector, card));
+            if (content) body.append(content);
+          });
+          const actions = document.createElement("div");
+          actions.className = "project-actions";
+          $$(".project-actions a", card).forEach((anchor) =>
+            actions.append(copy(anchor)),
+          );
+          if (actions.childElementCount) body.append(actions);
+          const credit = copy($(".credit", card));
+          if (credit?.textContent.trim()) body.append(credit);
+          if (typeof dialog.showModal === "function") dialog.showModal();
+          else dialog.setAttribute("open", "");
+          $("[data-dismiss]", dialog)?.focus();
+        }),
+      ),
+    );
+    $$("[data-dismiss]", dialog).forEach((button) =>
+      button.addEventListener("click", closeProject),
+    );
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      )
+        closeProject();
+    });
+    dialog.addEventListener("close", () => projectOpener?.focus());
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (dialog?.open) {
+      event.preventDefault();
+      closeProject();
+    } else if (chooser && !chooser.hidden) setChooser(false, true);
+    else if (serviceToggle?.getAttribute("aria-expanded") === "true")
+      setServices(false, true);
+    else if (menu?.getAttribute("aria-expanded") === "true")
+      setMenu(false, true);
+  });
+
+  // Prepare the request in this page. Only the user's next link click opens WhatsApp.
+  const form = $("#cotizador-form");
+  if (form) {
+    const name = $("#nombre", form);
+    const service = $("#servicio", form);
+    const result = $("#quote-result");
+    const preview = $("#quote-preview");
+    const quoteLink = $("#quote-link");
+    const status = $("#form-status");
+    const prepare = $("#prepare-quote", form);
+    if (prepare) prepare.disabled = false;
+    if (service) {
+      const requested = new URLSearchParams(window.location.search).get(
+        "servicio",
+      );
+      const aliases = {
+        starter: ["web"],
+        escritorio: ["software", "system", "sistemas"],
+        empresarial: ["software", "system", "sistemas"],
+        office365: ["licencias", "office"],
+        soporte: ["mantenimiento"],
+        pc: ["mantenimiento"],
+        app: ["movil"],
+        system: ["software"],
+        office: ["licencias"],
+      };
+      const candidates = requested
+        ? [
+            requested,
+            ...(Array.isArray(aliases[requested]) ? aliases[requested] : []),
+          ]
+        : [];
+      const allowed = candidates.find((value) =>
+        Array.from(service.options).some((option) => option.value === value),
+      );
+      if (allowed) service.value = allowed;
+    }
+    const clearQuote = () => {
+      name?.setCustomValidity("");
+      if (result) result.hidden = true;
+      if (quoteLink) quoteLink.removeAttribute("href");
+      if (status) status.textContent = "";
+    };
+    form.addEventListener("input", clearQuote);
+    form.addEventListener("change", clearQuote);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!name || !service) return;
+      name.setCustomValidity(
+        name.value.trim() ? "" : "Escribe tu nombre para preparar la consulta.",
+      );
+      if (!form.reportValidity()) return;
+      const selected = service.selectedOptions[0];
+      const intro =
+        selected?.dataset.message ||
+        "Hola, CodeForge. Quisiera consultar por sus servicios informáticos.";
+      const business = $("#negocio", form)?.value.trim();
+      const details = $("#detalle", form)?.value.trim();
+      const budget = $("#presupuesto", form)?.value || "No especificado";
+      const lines = [intro, "", `Nombre: ${name.value.trim()}`];
+      if (business) lines.push(`Negocio o proyecto: ${business}`);
+      lines.push(
+        `Servicio: ${selected?.textContent.trim() || service.value}`,
+        `Presupuesto estimado: ${budget}`,
+      );
+      if (details) lines.push(`Detalle: ${details}`);
+      const message = lines.join("\n");
+      if (preview) preview.textContent = message;
+      if (quoteLink) {
+        quoteLink.href = `https://wa.me/593969048598?text=${encodeURIComponent(message)}`;
+        quoteLink.target = "_blank";
+        quoteLink.rel = "noopener noreferrer";
+      }
+      if (result) {
+        result.hidden = false;
+        result.scrollIntoView?.({
+          behavior: reducedMotion() ? "instant" : "smooth",
+          block: "nearest",
+        });
+      }
+      if (status)
+        status.textContent =
+          "Mensaje preparado. Revisa la vista previa y continúa en WhatsApp para enviarlo.";
+      quoteLink?.focus({ preventScroll: true });
+    });
+  }
+})();

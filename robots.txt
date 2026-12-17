@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ochoa013.github.io/CodeForge/sitemap.xml

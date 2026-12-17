@@ -1,0 +1,345 @@
+[
+  {
+    "id": 1,
+    "title": "Automark",
+    "category": "Negocios y servicios",
+    "description": "Presentación comercial para servicios, automatización y soluciones dirigidas a negocios locales.",
+    "features": [
+      "Planes y comparación de servicios",
+      "Secciones de automatización y captación",
+      "Preguntas frecuentes desplegables"
+    ],
+    "image": "assets/images/models/model-1.svg",
+    "demo": "https://preview.themewagon.com/automark/",
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto visual propio; no es una captura de la demo de terceros.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 2,
+    "title": "Feane",
+    "category": "Restaurantes y cafeterías",
+    "description": "Una carta visual para locales de comida rápida, con platos destacados y una sección para solicitar reservas.",
+    "features": [
+      "Menú por categorías",
+      "Platos y promociones destacados",
+      "Formulario visual de reserva"
+    ],
+    "image": "assets/portfolio/feane.webp",
+    "demo": "https://preview.themewagon.com/feane/",
+    "real_preview": true,
+    "source": "https://html.design/download/feane-fast-food-html-template/",
+    "image_source": "https://html.design/uploads/templates/Feane.jpg",
+    "author": "HTML Design",
+    "license": "CC BY 3.0",
+    "license_url": "https://html.design/license/",
+    "preview_note": "Recorte de la composición promocional del autor; convertido a WebP.",
+    "credit": "HTML Design · CC BY 3.0",
+    "image_width": 440,
+    "image_height": 275
+  },
+  {
+    "id": 3,
+    "title": "iPortfolio",
+    "category": "Profesionales independientes",
+    "description": "Una presentación personal para mostrar experiencia, servicios y una selección de trabajos profesionales.",
+    "features": [
+      "Perfil y trayectoria profesional",
+      "Galería de trabajos con filtros",
+      "Sección de servicios y contacto"
+    ],
+    "image": "assets/images/models/model-3.svg",
+    "demo": "https://preview.themewagon.com/iPortfolio/",
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto visual propio; no es una captura de la demo de terceros.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 4,
+    "title": "BloomShop",
+    "category": "Tiendas virtuales",
+    "description": "Vitrina de productos con estética editorial, pensada para calzado, accesorios y colecciones de marca.",
+    "features": [
+      "Colección de productos destacados",
+      "Presentación de precios y variantes",
+      "Suscripción a novedades"
+    ],
+    "image": "assets/images/models/model-4.svg",
+    "demo": "https://preview.themewagon.com/bloomtpl/",
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto visual propio; no es una captura de la demo de terceros.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 5,
+    "title": "Electro",
+    "category": "Tecnología y electrónica",
+    "description": "Catálogo para computadoras, cámaras y accesorios, con categorías y productos destacados para facilitar la elección.",
+    "features": [
+      "Categorías de equipos y accesorios",
+      "Productos nuevos y más vendidos",
+      "Bloque de ofertas destacadas"
+    ],
+    "image": "assets/images/models/model-5.svg",
+    "demo": "https://preview.themewagon.com/electro/",
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto visual propio; no es una captura de la demo de terceros.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 6,
+    "title": "Fruitables",
+    "category": "Alimentos y supermercados",
+    "description": "Una vitrina fresca para frutas, vegetales y alimentos, con colecciones organizadas y ofertas de temporada.",
+    "features": [
+      "Productos por categoría",
+      "Promociones de temporada",
+      "Sección de productos destacados"
+    ],
+    "image": "assets/portfolio/fruitables.webp",
+    "demo": "https://preview.themewagon.com/fruitables/",
+    "real_preview": true,
+    "source": "https://htmlcodex.com/vegetable-website-template/",
+    "image_source": "https://htmlcodex.com/wp-content/uploads/2023/09/vegetable-website-template.jpg",
+    "author": "HTML Codex",
+    "license": "CC BY 4.0",
+    "license_url": "https://htmlcodex.com/license/",
+    "preview_note": "Composición promocional oficial de la plantilla; convertida a WebP.",
+    "credit": "HTML Codex · CC BY 4.0",
+    "image_width": 800,
+    "image_height": 500
+  },
+  {
+    "id": 7,
+    "title": "CozaStore",
+    "category": "Moda y ropa",
+    "description": "Presentación de colecciones de moda con fotografías protagonistas y un catálogo pensado para explorar prendas y accesorios.",
+    "features": [
+      "Colecciones y novedades",
+      "Catálogo con filtros de productos",
+      "Vista de detalle de prendas"
+    ],
+    "image": "assets/images/models/model-7.svg",
+    "demo": "https://preview.themewagon.com/cozastore/",
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto visual propio; no es una captura de la demo de terceros.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 8,
+    "title": "Gentelella",
+    "category": "Sistemas administrativos",
+    "description": "Referencia de panel administrativo para consultar indicadores, organizar tareas y dar seguimiento a la operación de un negocio.",
+    "features": [
+      "Panel de indicadores y gráficos",
+      "Tablas de información",
+      "Navegación entre módulos administrativos"
+    ],
+    "image": "assets/portfolio/gentelella.webp",
+    "demo": "https://preview.colorlib.com/theme/gentelella/production/index.html",
+    "real_preview": true,
+    "source": "https://github.com/ColorlibHQ/gentelella",
+    "image_source": "https://raw.githubusercontent.com/ColorlibHQ/gentelella/master/docs/screenshots/readme/dashboard-light.webp",
+    "author": "Colorlib",
+    "license": "MIT",
+    "license_url": "https://github.com/ColorlibHQ/gentelella/blob/master/LICENSE.txt",
+    "preview_note": "Captura oficial del dashboard del repositorio; reducida y optimizada a WebP.",
+    "credit": "Colorlib · MIT",
+    "image_width": 1120,
+    "image_height": 700
+  },
+  {
+    "id": 9,
+    "title": "Restaurant 2",
+    "category": "Restaurantes y cafeterías",
+    "description": "Una propuesta cálida para presentar la historia del restaurante, su carta y los datos para reservar una mesa.",
+    "features": [
+      "Carta con fotografías y precios",
+      "Secciones sobre cocina y ambiente",
+      "Formulario visual de reserva"
+    ],
+    "image": "assets/images/models/model-9.svg",
+    "demo": "https://preview.themewagon.com/restaurant-2/",
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto visual propio; no es una captura de la demo de terceros.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 10,
+    "title": "MiniStore",
+    "category": "Tiendas virtuales",
+    "description": "Un escaparate de estilo minimalista para dispositivos, relojes y accesorios, con colecciones y campañas comerciales.",
+    "features": [
+      "Colecciones de productos",
+      "Campañas y descuentos destacados",
+      "Sección de novedades y artículos"
+    ],
+    "image": "assets/images/models/model-10.svg",
+    "demo": "https://preview.themewagon.com/MiniStore/",
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto visual propio; no es una captura de la demo de terceros.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 11,
+    "title": "Hotelier",
+    "category": "Hoteles y alojamiento",
+    "description": "Presentación de alojamiento con habitaciones, servicios e información para iniciar una consulta de reserva.",
+    "features": [
+      "Catálogo de habitaciones",
+      "Servicios del alojamiento",
+      "Formulario visual de reserva"
+    ],
+    "image": "assets/portfolio/hotelier.webp",
+    "demo": "https://preview.themewagon.com/hotelier/",
+    "real_preview": true,
+    "source": "https://htmlcodex.com/hotel-html-template-pro/",
+    "image_source": "https://htmlcodex.com/wp-content/uploads/2021/11/hotel-html-template.jpg",
+    "author": "HTML Codex",
+    "license": "CC BY 4.0",
+    "license_url": "https://htmlcodex.com/license/",
+    "preview_note": "Composición promocional oficial de la familia Hotelier; puede incluir vistas de su versión Pro. Convertida a WebP.",
+    "credit": "HTML Codex · CC BY 4.0",
+    "image_width": 800,
+    "image_height": 500
+  },
+  {
+    "id": 12,
+    "title": "eLearning",
+    "category": "Educación y cursos",
+    "description": "Sitio para academias y formación que organiza la oferta de cursos y presenta al equipo docente.",
+    "features": [
+      "Categorías y catálogo de cursos",
+      "Presentación de instructores",
+      "Información y contacto de la academia"
+    ],
+    "image": "assets/portfolio/elearning.webp",
+    "demo": "https://preview.themewagon.com/elearning/",
+    "real_preview": true,
+    "source": "https://htmlcodex.com/elearning-html-template/",
+    "image_source": "https://htmlcodex.com/wp-content/uploads/2021/11/elearning-html-template.jpg",
+    "author": "HTML Codex",
+    "license": "CC BY 4.0",
+    "license_url": "https://htmlcodex.com/license/",
+    "preview_note": "Composición promocional oficial de la plantilla; convertida a WebP.",
+    "credit": "HTML Codex · CC BY 4.0",
+    "image_width": 800,
+    "image_height": 500
+  },
+  {
+    "id": 13,
+    "title": "MediLab",
+    "category": "Salud y consultorios",
+    "description": "Referencia para comunicar servicios de salud, especialidades y profesionales, con una sección para solicitar una cita.",
+    "features": [
+      "Servicios y especialidades médicas",
+      "Presentación del equipo profesional",
+      "Formulario visual de cita"
+    ],
+    "image": "assets/images/models/model-13.svg",
+    "demo": "https://preview.themewagon.com/MediLab/",
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto visual propio; no es una captura de la demo de terceros.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 14,
+    "title": "FoodMart",
+    "category": "Alimentos y supermercados",
+    "description": "Catálogo amplio para tiendas de alimentos y productos de consumo, organizado por categorías, marcas y promociones.",
+    "features": [
+      "Categorías de alimentos y productos",
+      "Marcas y novedades",
+      "Promociones y productos populares"
+    ],
+    "image": "assets/images/models/model-14.svg",
+    "demo": "https://preview.themewagon.com/FoodMart/",
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto visual propio; no es una captura de la demo de terceros.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 15,
+    "title": "App Reserva",
+    "category": "Aplicaciones de reservas",
+    "description": "Concepto de aplicación para elegir un servicio, consultar una fecha y preparar una solicitud de cita desde el móvil.",
+    "features": [
+      "Selección de servicio",
+      "Elección de día y horario",
+      "Resumen y datos de la cita"
+    ],
+    "image": "assets/images/models/model-15.svg",
+    "demo": null,
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto de aplicación propio; no acredita una aplicación publicada.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 16,
+    "title": "App EduPlay",
+    "category": "Aplicaciones educativas",
+    "description": "Concepto móvil para explorar letras, números y naturaleza mediante actividades de aprendizaje para niños.",
+    "features": [
+      "Categorías de aprendizaje",
+      "Actividades de letras y palabras",
+      "Navegación visual por temas"
+    ],
+    "image": "assets/images/models/model-16.svg",
+    "demo": null,
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto de aplicación propio; no acredita una aplicación publicada.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  },
+  {
+    "id": 17,
+    "title": "Sistema StockPro",
+    "category": "Sistemas administrativos",
+    "description": "Concepto de sistema para consultar inventario, revisar movimientos y organizar el seguimiento de productos.",
+    "features": [
+      "Vista general del inventario",
+      "Registro de entradas y salidas",
+      "Consulta de actividad y reportes"
+    ],
+    "image": "assets/images/models/model-17.svg",
+    "demo": null,
+    "real_preview": false,
+    "source": null,
+    "preview_note": "Concepto de aplicación propio; no acredita una aplicación publicada.",
+    "credit": "Concepto visual · CodeForge",
+    "image_width": 800,
+    "image_height": 560
+  }
+]
